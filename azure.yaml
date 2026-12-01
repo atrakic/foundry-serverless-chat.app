@@ -3,15 +3,12 @@
 name: azd-ai-starter
 metadata:
   template: azd-ai-starter@0.0.1-beta
-workflows:
-  up:
-    steps:
-      - azd: provision
-hooks:
-  postprovision:
-    windows:
-      shell: pwsh
-      run: ./hooks/postprovision.ps1
-    posix:
-      shell: sh
-      run: ./hooks/postprovision.sh
+services:
+  api:
+    project: ./api
+    language: js
+    host: function
+  web:
+    project: ./src
+    language: js
+    host: staticwebapp
