@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Foundry Chat</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="chat-shell">
+      <header>
+        <p class="eyebrow">Azure AI Foundry Assistent app</p>
+        <h1>Ask the assistant</h1>
+      </header>
+      <section id="messages" class="messages" aria-live="polite"></section>
+      <form id="chat-form">
+        <label for="message">Message</label>
+        <div class="composer">
+          <textarea id="message" name="message" rows="3" required></textarea>
+          <button id="send" type="submit">Send</button>
+        </div>
+      </form>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>

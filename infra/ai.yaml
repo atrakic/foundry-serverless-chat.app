@@ -1,11 +1,11 @@
 # yaml-language-server: $schema=ai.yaml.json
 
 deployments:
-  - name: gpt-35-turbo
+  - name: gpt-4.1-mini
     model:
       format: OpenAI
-      name: gpt-35-turbo
-      version: "0613"
+      name: gpt-4.1-mini
+      version: "2025-04-14"
     sku:
       name: Standard
       capacity: 20
