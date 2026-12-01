@@ -1,0 +1,11 @@
+{
+  "name": "azd-ai-starter-api",
+  "private": true,
+  "version": "1.0.0",
+  "main": "src/functions/*.js",
+  "dependencies": {
+    "@azure/functions": "^4.7.0",
+    "@azure/ai-projects": "^1.0.0",
+    "@azure/identity": "^4.14.1"
+  }
+}
