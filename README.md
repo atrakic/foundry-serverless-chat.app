@@ -9,20 +9,27 @@ flowchart TD
   Browser["Browser"] --> Web["Azure Static Web App"]
   Web -->|POST /api/chat| Api["Azure Functions API"]
   Api -->|authenticates as| Identity["User-assigned managed identity"]
+  Api -->|fetches recent AI articles| Feeds["OpenAI, Google DeepMind, Hugging Face, Microsoft Research"]
 
   subgraph Foundry["Azure AI Foundry"]
-    Project["Foundry project"] --> Agent["Agent"] --> Model["gpt-4.1-mini"]
+    Project["Foundry project"] --> Agent["Agent with AI trends function"] --> Model["gpt-4.1-mini"]
   end
 
   Identity -->|authorized access| Project
+  Agent -->|requests live trend data| Api
 ```
 
 ## Features
 
 - Simple static chat interface.
 - `POST /api/chat` endpoint powered by an Azure AI Foundry Agent.
+- A custom `get_latest_ai_trends` function that retrieves recent article titles and links from public AI research and company RSS feeds when asked about current trends.
 - Infrastructure as code for the Functions API, Static Web App, managed identity, Foundry project, and `gpt-4.1-mini` model deployment.
 - Azure Developer CLI (`azd`) deployment configuration.
+
+## How to use the assistant
+
+Enter a question and select **Send**. To explicitly get recent AI headlines, type `/trends` or `/trends agents` to filter by topic.
 
 ## Deploy
 
